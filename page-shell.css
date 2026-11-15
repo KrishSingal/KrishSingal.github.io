@@ -147,12 +147,13 @@ site-profile {
 }
 
 .site-page-nav a:hover {
-  color: #0154ac;
+  background-color: #ececec;
+  color: #000;
 }
 
 .site-page-nav a[aria-current="page"] {
-  background: #e8eef5;
-  color: #0154ac;
+  background: #ececec;
+  color: #000;
   font-weight: 600;
 }
 
@@ -241,7 +242,7 @@ site-profile {
 
 .paper-title {
   color: #000 !important;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .paper-conference {
@@ -273,6 +274,12 @@ site-profile {
   background-color: #f1ebf6;
 }
 
+.secondary-page a.paper-title:hover,
+.secondary-page a.paper-conference:hover,
+.profile-links a:hover {
+  background-color: #ececec;
+}
+
 .paper-resource-separator {
   margin: 0 0.4em;
 }
@@ -284,27 +291,19 @@ site-profile {
 }
 
 .talk-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 1.5em;
-  margin-bottom: 5px;
+  margin-bottom: 10px;
 }
 
 .talk-title {
-  flex: 1 1 auto;
-  min-width: 0;
+  color: #000;
 }
 
 .talk-venues {
   display: flex;
   flex-direction: column;
-  width: 220px;
-  flex-shrink: 0;
-  color: #8d5db4;
-}
-
-.talk-venue {
-  color: #8d5db4;
+  gap: 0.15em;
+  margin-top: 0.15em;
+  padding-left: 1.5em;
 }
 
 @media screen and (max-width: 960px) {
@@ -346,14 +345,5 @@ site-profile {
 @media screen and (max-width: 480px) {
   body.secondary-page {
     padding: 15px;
-  }
-
-  .talk-row {
-    flex-direction: column;
-    gap: 0.15em;
-  }
-
-  .talk-venues {
-    width: auto;
   }
 }
