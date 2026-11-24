@@ -1,3 +1,22 @@
+// Profile pictures to alternate between, one per visit.
+const PROFILE_PICS = ['Krish copy.jpg', 'white-sands.jpg'];
+
+function pickProfilePic() {
+  try {
+    let idx = parseInt(sessionStorage.getItem('profilePicIdx'), 10);
+    if (!Number.isInteger(idx)) {
+      // New visit: advance from whatever was shown last time.
+      const last = parseInt(localStorage.getItem('profilePicLast'), 10);
+      idx = Number.isInteger(last) ? (last + 1) % PROFILE_PICS.length : 0;
+      localStorage.setItem('profilePicLast', idx);
+      sessionStorage.setItem('profilePicIdx', idx);
+    }
+    return PROFILE_PICS[idx] ?? PROFILE_PICS[0];
+  } catch {
+    return PROFILE_PICS[0];
+  }
+}
+
 class SiteProfile extends HTMLElement {
   connectedCallback() {
     const activePage = this.getAttribute('active-page');
@@ -5,7 +24,7 @@ class SiteProfile extends HTMLElement {
 
     this.innerHTML = `
       <aside class="site-profile">
-        <img src="Krish copy.jpg" alt="Krish Singal">
+        <img src="${pickProfilePic()}" alt="Krish Singal">
         <h2>Krish Singal</h2>
         <p class="profile-contact"> <span>ksingal@engineering.upenn.edu</span></p>
         <p class="profile-links">
