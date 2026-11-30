@@ -44,8 +44,8 @@
 \newlength{\rcol}\setlength{\rcol}{\dimexpr\textwidth-\lcol\relax}
 
 % ---- Convenience: custom-colored bold (for pub titles & institutions) ----
-\newcommand{\bluebf}[1]{{\color{customlinkcolor}\textbf{#1}}}
-\newcommand{\sectionhead}[1]{\textsc{#1}}
+\newcommand{\bluebf}[1]{\leavevmode{\color{customlinkcolor}\textbf{#1}}}
+\newcommand{\sectionhead}[1]{\smash{\parbox[t]{\lcol}{\raggedright\textsc{#1}}}}
 
 \begin{document}
 
@@ -73,70 +73,50 @@
 & \texttt{Twitter:} \href{https://x.com/thekrishsingal}{https://x.com/thekrishsingal} \\
 & \texttt{Google Scholar:} \href{https://scholar.google.com/citations?user=owzAoCoAAAAJ}{https://scholar.google.com/citations?user=owzAoCoAAAAJ} \\
 & \texttt{Email Address:} \href{mailto:ksingal@engineering.upenn.edu}{ksingal@engineering.upenn.edu}
-\\[10pt]
+\\[16pt]
 
 %---- Research Interests ------------------------------------------------------
 \sectionhead{Research \newline Interests} &
-My research interests lie in designing algorithms to make modern machine learning systems more efficient and effective. My work has been guided by these questions \par \smallskip
+My research interests lie in designing algorithms to make modern machine learning systems more efficient and robust. My work has been guided by these questions \par \smallskip
 \begin{enumerate}[leftmargin=*, itemsep=2pt, topsep=2pt, parsep=0pt]
   \item \textbf{Efficient computation for machine learning systems.} Can we design fast and space-efficient algorithms for tasks fundamental to modern AI/ML systems, such as \textit{attention}, \textit{quantization}, \textit{clustering}, and \textit{graph sparsification}?
   \item \textbf{Self-improving machine learning systems.} How can we enable modern agentic systems to continually learn from their experience and improve over time?
 \end{enumerate}
-\\[2pt]
+\\[8pt]
 
 %---- Education ---------------------------------------------------------------
 \sectionhead{Education} &
-\vspace{-0.5em}\bluebf{\href{https://theory.cis.upenn.edu/}{University of Pennsylvania}} \hfill 2024--2028 (Expected)
-\begin{itemize}
-  \item PhD Candidate in Computer Science
-  \item Advised by \href{https://sites.google.com/site/erikwaing/home}{Erik Waingarten} and \href{https://sanjeevkhanna.org/}{Sanjeev Khanna}
-\end{itemize}\\
-& \bluebf{\href{https://www.columbia.edu/}{Columbia University}} \hfill 2020--2024
-\begin{itemize}
-  \item Bachelor of Science in Computer Science, Magna Cum Laude
-\end{itemize} \\
-& \bluebf{\href{https://en.wikipedia.org/wiki/Dulles_High_School_(Sugar_Land,_Texas)}{Dulles High School}} \hfill 2016--2020
-\begin{itemize}
-  \item Class Salutatorian
-\end{itemize}
-\\[10pt]
+\bluebf{\href{https://theory.cis.upenn.edu/}{University of Pennsylvania}} \hfill 2024--2028 (Expected) \\
+& PhD Candidate in Computer Science \\
+& Advised by \href{https://sites.google.com/site/erikwaing/home}{Erik Waingarten} and \href{https://sanjeevkhanna.org/}{Sanjeev Khanna} \\[4pt]
+& \bluebf{\href{https://www.columbia.edu/}{Columbia University}} \hfill 2020--2024 \\
+& Bachelor of Science in Computer Science, Magna Cum Laude \\[4pt]
+& \bluebf{\href{https://en.wikipedia.org/wiki/Dulles_High_School_(Sugar_Land,_Texas)}{Dulles High School}} \hfill 2016--2020 \\
+& Class Salutatorian
+\\[16pt]
 
 %---- Research Internships & Visits -------------------------------------------
 \sectionhead{Industry \newline Experience} &
-\textbf{Applied Scientist Intern, Amazon Web Services} \hfill Aug 2026 -- Nov 2026\par
-\vspace{0.15em}
-\textit{OpenSearch (Hosted by \href{https://theory.stanford.edu/~nmishra/}{Nina Mishra} and \href{https://talwagner.github.io/}{Tal Wagner})}\par
-\vspace{0.15em}
-\begin{itemize}[leftmargin=1.5em, itemsep=0pt, topsep=0pt, parsep=0pt, partopsep=0pt, after=\vspace{0pt}]
-  \item Developed a memory system for self-improving agentic search\newline\textit{Preprint forthcoming}
-\end{itemize}
-\\[2pt]
-& \textbf{Software Engineer Intern, Apple} \hfill May 2022 -- Aug 2022\par
-\vspace{0.15em}
-\textit{CoreMotion}\par
-\vspace{0.15em}
-\begin{itemize}[leftmargin=1.5em, itemsep=0pt, topsep=0pt, parsep=0pt, partopsep=0pt, after=\vspace{0pt}]
-  \item Machine learning for on-device gesture detection
-\end{itemize}
-\\[2pt]
-& \textbf{Software Engineer Intern, Amazon Web Services} \hfill May 2021 -- Aug 2021\par
-\vspace{0.15em}
-\textit{AWS Config}\par
-\vspace{0.15em}
-\begin{itemize}[leftmargin=1.5em, itemsep=0pt, topsep=0pt, parsep=0pt, partopsep=0pt, after=\vspace{0pt}]
-  \item Multi-tenant library for CloudWatch metric ingestion and dashboard display
-\end{itemize}
-\\[10pt]
+\textbf{Applied Scientist Intern, Amazon Web Services} \hfill Aug 2026 -- Nov 2026 \\
+& \textit{OpenSearch (Hosted by \href{https://theory.stanford.edu/~nmishra/}{Nina Mishra} and \href{https://talwagner.github.io/}{Tal Wagner})} \\
+& Memory system for self-improving agentic search (\textit{preprint forthcoming}) \\[4pt]
+& \textbf{Software Engineer Intern, Apple} \hfill May 2022 -- Aug 2022 \\
+& \textit{CoreMotion} \\
+& Machine learning for on-device gesture detection \\[4pt]
+& \textbf{Software Engineer Intern, Amazon Web Services} \hfill May 2021 -- Aug 2021 \\
+& \textit{AWS Config} \\
+& Multi-tenant library for CloudWatch metric ingestion and dashboard display
+\\[16pt]
 
 %---- Publications ------------------------------------------------------------
 \sectionhead{Selected \newline Publications} &
-\vspace{-0.5em} \bluebf{\href{https://arxiv.org/abs/2609.19089}{A Near-Optimal Space Lower Bound for Euclidean Diameter Estimation in Dynamic Streams}} \\
+\bluebf{\href{https://arxiv.org/abs/2609.19089}{A Near-Optimal Space Lower Bound for Euclidean Diameter Estimation in Dynamic Streams}} \\
 & Ashwin Padaki, Krish Singal, Erik Waingarten.\\
-& \textbf{In Submission} \\[6pt]
+& \textbf{In Submission to STOC 2027} \\[6pt]
 
 & \bluebf{\href{https://arxiv.org/abs/2610.10135}{Attention via Black-Box Vector Search}} \\
 & Alexandr Andoni, Ashwin Padaki, Krish Singal, Stepan Zharkov.\\
-& \textbf{In Submission} \\[6pt]
+& \textbf{In Submission to ICLR 2027} \\[6pt]
 
 & \bluebf{\href{https://arxiv.org/abs/2609.26934}{Fast Geometric Spanners via Approximate Nearest Neighbor Search}} \\
 & Alexandr Andoni, Manuel Paez, Krish Singal, Tian Zhang.\\
@@ -172,65 +152,55 @@ My research interests lie in designing algorithms to make modern machine learnin
 
 %---- Talks -------------------------------------------------------------------
 \sectionhead{Talks} &
-\textcolor{customlinkcolor}{A Polynomial Space Lower Bound for Diameter Estimation in Dynamic Streams}
-\begin{itemize}
-  \item Amazon Science Seminar, 2026
-  \item Foundations of Computer Science (FOCS), December 2025
-  \item Penn Theory Seminar, December 2025
-\end{itemize}\\[4pt]
-& \textcolor{customlinkcolor}{On the Size and Complexity of Scrambles}
-\begin{itemize}
-  \item Joint Mathematics Meetings (JMM), January 2024
-  \item SMALL REU Seminar, 2023
-\end{itemize}
-\\ [5pt]
+\textcolor{customlinkcolor}{A Polynomial Space Lower Bound for Diameter Estimation in Dynamic Streams} \\
+& Amazon Science Seminar, 2026 \\
+& Foundations of Computer Science (FOCS), December 2025 \\
+& Penn Theory Seminar, December 2025 \\[4pt]
+& \textcolor{customlinkcolor}{On the Size and Complexity of Scrambles} \\
+& Joint Mathematics Meetings (JMM), January 2024 \\
+& SMALL REU Seminar, 2023
+\\[16pt]
+
+%---- Honors ------------------------------------------------------------------
+\sectionhead{Honors} &
+Jonathan M.\ Smith Fellowship, University of Pennsylvania \hfill 2025 \\
+& NSF Graduate Research Fellowship Program, Honorable Mention \hfill 2024 \\
+& Tau Beta Pi Inductee \hfill 2024 \\
+& Honorable Mention for Best Paper Award, CCS \hfill 2022 \\
+& American Invitational Mathematics Examination (AIME) Qualifier \hfill 2020 \\
+& \href{https://www.acs.org/content/dam/acsorg/education/students/highschool/olympiad/process/competitions/2020_usnco_high_honors_and_honors_list.pdf}{US National Chemistry Olympiad}, Honors Recognition \hfill 2020 \\
+& \href{http://www.usaco.org/current/data/open19_silver_results.html}{USA Computing Olympiad}, Gold Division \hfill 2019 \\
+& \href{https://www.aapt.org/Programs/PhysicsBowl/upload/PhysicsBowl-Overall-Top-Results-2019-2.pdf}{International Physics Bowl}, 1st Place Team and Top 50 Individual \hfill 2019 \\
+& National Science Bowl, 2nd (2019), 7th (2018), 16th (2020) Place \hfill 2018--2020
+\\[16pt]
 
 %---- Teaching ----------------------------------------------------------------
 \sectionhead{Teaching} &
-I have served as a teaching assistant for the following course offerings \\
-& \begin{itemize}
-  \item Algorithms for Big Data, taught by \href{https://www.seas.upenn.edu/~anindyad/}{Anindya De} and \href{https://sites.google.com/site/erikwaing/home}{Erik Waingarten} (Summer 2026, Spring 2026, Fall 2025)
-  \item Advanced Algorithms, taught by \href{https://www.cs.columbia.edu/~andoni/}{Alexandr Andoni} (Spring 2024)
-  \item Computational Complexity, taught by \href{https://www.henryyuen.net/}{Henry Yuen} (Fall 2023)
-  \item Analysis of Algorithms, taught by \href{https://www.engineering.columbia.edu/faculty-staff/directory/christos-papadimitriou}{Christos Papadimitriou} (Spring 2023, Fall 2022)
-\end{itemize} \\[6pt]
- 
+\textbf{Teaching Assistant} \\
+& Algorithms for Big Data, taught by \href{https://www.seas.upenn.edu/~anindyad/}{Anindya De} and \href{https://sites.google.com/site/erikwaing/home}{Erik Waingarten} \newline (Summer 2026, Spring 2026, Fall 2025) \\
+& Advanced Algorithms, taught by \href{https://www.cs.columbia.edu/~andoni/}{Alexandr Andoni} (Spring 2024) \\
+& Computational Complexity, taught by \href{https://www.henryyuen.net/}{Henry Yuen} (Fall 2023) \\
+& Analysis of Algorithms, taught by \href{https://www.engineering.columbia.edu/faculty-staff/directory/christos-papadimitriou}{Christos Papadimitriou} (Spring 2023, Fall 2022)
+\\[16pt]
 
-%---- Service -------------------------------------------
-\sectionhead{Service} &
-\textbf{Seminars} \\
-& \begin{itemize}
-  \item Co-organizer of \href{https://theory.cis.upenn.edu/seminar/}{Penn Theory Seminar} (2026 - Present)
-  \item Co-led a seminar on the Analysis of Boolean Functions as part of the \href{https://columbia-ugtcs.github.io/fall2023.html}{Columbia Undergraduate Learning Seminar in Theoretical Computer Science} (Fall 2023)
-\end{itemize} \\ [2pt]
-& \textbf{Reviewing}\\
-& \begin{itemize}
-  \item ICLR 2027, ITCS 2027, STACS 2026
-\end{itemize} \\ [4pt]
+%---- Skills ------------------------------------------------------------------
+\sectionhead{Skills} &
+\textit{Programming Languages}: C/C++, Python, Java, LaTeX, GoLang, Rust \\
+& \textit{Languages}: English (native), Hindi and Spanish (full professional fluency)
+\\[16pt]
+
+%---- Coursework --------------------------------------------------------------
+\sectionhead{Coursework} &
+Randomized Algorithms, Convex Optimization, Machine Learning Theory, Algorithms for Massive Data, Zero-Knowledge Proofs, Complexity Theory, Operating Systems, Distributed Systems, Quantum Computing.
+\\[16pt]
 
 %---- Service -----------------------------------------------------------------
-% \sectionhead{Service} &
-% Subreviewer for STACS 2026.\\
-% & Mentor, Columbia Undergraduate Learning Seminar in TCS, 2023.
-% \\[10pt]
-
-\sectionhead{Coursework} 
-& Randomized Algorithms, Convex Optimization, Machine Learning Theory, Algorithms for Massive Data, Zero-Knowledge Proofs, Complexity Theory, Operating Systems, Distributed Systems, Quantum Computing.
-\\ \\
-
-
-%---- Honors & Awards ---------------------------------------------------------
-% \sectionhead{Honors \newline and \newline Awards} &
-% \begin{itemize}
-%   \item Jonathan M.\ Smith Fellowship Awardee, 2025, University of Pennsylvania
-%   \item NSF Graduate Research Fellowship Program Honorable Mention, 2024
-%   \item Tau Beta Pi Inductee, 2024
-% \end{itemize}
-% \\
-
-\sectionhead{Skills} 
-& \textit{Programming Languages}: C/C++, Python, Java, LaTeX, GoLang, Rust \\
-&\textit{Languages}: English (native), Hindi and Spanish (full professional fluency)
+\sectionhead{Service} &
+\textbf{Seminars} \\
+& Co-organizer of \href{https://theory.cis.upenn.edu/seminar/}{Penn Theory Seminar} (2026--Present) \\
+& Co-led a seminar on the Analysis of Boolean Functions, \href{https://columbia-ugtcs.github.io/fall2023.html}{Columbia Undergraduate Learning Seminar in Theoretical Computer Science} (Fall 2023) \\[4pt]
+& \textbf{Reviewing} \\
+& ICLR 2027, ITCS 2027, STACS 2026
 \\
 
 \end{longtable}
