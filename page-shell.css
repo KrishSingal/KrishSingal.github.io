@@ -86,7 +86,8 @@ site-profile {
   margin-bottom: 0;
 }
 
-.profile-links {
+.site-profile .profile-links {
+  margin-top: 14px;
   margin-bottom: 5px;
 }
 
@@ -296,6 +297,7 @@ site-profile {
 
 .talk-title {
   color: #000;
+  font-weight: 500;
 }
 
 .talk-venues {
@@ -304,6 +306,18 @@ site-profile {
   gap: 0.15em;
   margin-top: 0.15em;
   padding-left: 1.5em;
+}
+
+.talk-venue {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+}
+
+.talk-date {
+  flex-shrink: 0;
+  white-space: nowrap;
+  text-align: right;
 }
 
 @media screen and (max-width: 960px) {
