@@ -51,6 +51,7 @@ class SiteProfile extends HTMLElement {
           <a href="index.html"${activeAttribute('about')}>about</a>
           <a href="research.html"${activeAttribute('research')}>research</a>
           <a href="teaching.html"${activeAttribute('teaching')}>teaching</a>
+          <a href="blog.html"${activeAttribute('blog')}>writing</a>
         </nav>
       </aside>
     `;

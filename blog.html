@@ -1,99 +1,173 @@
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="styles.css">
-
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Writing | Krish Singal</title>
+    <link rel="stylesheet" href="page-shell.css">
     <script>
-    MathJax = {
-        tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]}
-    };
+      MathJax = {
+        tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+        startup: {typeset: false}
+      };
     </script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-</head>
-<body class="flex justify-center">
-    <div class="w-11/12 md:w-3/4 max-w-6xl py-16">
-        <div>
-            <header class="flex justify-between">
-                <h1 class="font-light text-3xl font-sans hover:text-blue-700"> 
-                    <a href="./index.html"> Krish Singal </a> 
-                </h1>
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+    <script src="blog/posts.js"></script>
+    <script src="profile.js" defer></script>
+  </head>
+  <body class="secondary-page">
+    <div class="page-wrapper">
+      <site-profile active-page="blog"></site-profile>
 
-                <nav class="flex">  
-                    <!--<a href="projects.html" class="hover:text-blue-400 text-xl font-extralight"> Projects </a>   
-                    <a href="cv.html" class="hover:text-blue-400 text-xl font-extralight pl-8"> CV </a>
-                    <a href="miscellaneous.html" class="hover:text-blue-400 text-xl font-extralight pl-8"> Miscellaneous </a>
-                    -->
-                    <a href="blog.html" class="hover:text-blue-700 text-xl font-extralight"> Blog </a>
-                </nav>
-            </header>
-            
-        </div>
-        <main class="font-extralight pt-8">
-            <div class="mt-3 mb-4">
-                <div class="flex justify-between">
-                    <h2 class="text-xl font-light">
-                        <a class="text-blue-700 hover:text-red-500" href="blog_posts/book_reviews.html">Book Reviews</a>
-                    </h2>
-                    <span class="text-sm font-extralight">
-                        Last Updated Jan 8th 2024
-                    </span>
-                </div>
-                
-                <p>
-                    A running collection of thoughts and impressions on a number of books
-                </p>
-            </div>
-
-            <!-- 
-                
-            <div class="mt-3 mb-4">
-                <div class="flex justify-between">
-                    <h2 class="text-xl font-light">
-                        <a class="text-blue-400 hover:text-orange-400" href="blog_posts/on the gamification of life.html">On the Gamification of Life</a>
-                    </h2>
-                    <span class="text-sm font-extralight">
-                        Last Updated Jan 8th 2024
-                    </span>
-                </div>
-                
-                <p>
-                    My attempt at a science fiction short story
-                </p>
-            </div>
-            
-
-            
-            <div class="text-xl font-light mt-8">
-                [Page Under Construction] 
-            </div>
-
-            <div class="font-extralight">
-                <div class="text-xl font-light mt-8">
-                    Favorite Books
-                </div>
-                <ul>
-                    <li>
-                        Stories of Your Life by Ted Chiang
-                    </li>
-                </ul>
-            </div>
-
-            <div class="font-extralight">
-                <div class="text-xl font-light mt-8">
-                    Favorite Quotes
-                </div>
-                <ul>
-                    <li>
-                        "Nothing erases the past. There is repentance, there is atonement, and there is forgiveness. That is all, but that is enough." - The Merchant and the Alchemist's Gate by Ted Chiang
-                    </li>
-                </ul>
-            </div>
-            -->
-        </main>
+      <main class="site-content" id="blog-root">
+        <h3>Writing</h3>
+      </main>
     </div>
-</body>
+
+    <script>
+      // Rendering logic only. To add a post, see blog/README.md.
+      (function () {
+        const root = document.getElementById('blog-root');
+        const posts = (window.BLOG_POSTS || []).slice();
+        const series = (window.BLOG_SERIES || []).slice();
+
+        function parseDate(iso) {
+          const [y, m, d] = iso.split('-').map(Number);
+          return new Date(y, m - 1, d);
+        }
+
+        function formatDate(iso) {
+          return parseDate(iso).toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'});
+        }
+
+        function escapeHtml(s) {
+          return String(s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+        }
+
+        // Pull LaTeX out before Markdown parsing so underscores/asterisks inside
+        // math are not turned into emphasis, then put it back afterwards.
+        // Code blocks and inline code are left alone.
+        function renderMarkdown(src) {
+          const math = [];
+          const stash = (m) => { math.push(m); return '@@MATH' + (math.length - 1) + '@@'; };
+          const mathPattern = /\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|(?<![\\$])\$(?!\s)[^$\n]+?(?<![\s\\])\$(?!\d)/g;
+          const parts = src.split(/(```[\s\S]*?```|`[^`\n]+`)/g);
+          const protectedSrc = parts.map((part, i) => i % 2 ? part : part.replace(mathPattern, stash)).join('');
+          const html = marked.parse(protectedSrc);
+          return html.replace(/@@MATH(\d+)@@/g, (_, i) => escapeHtml(math[Number(i)]));
+        }
+
+        function typeset() {
+          if (window.MathJax && MathJax.typesetPromise) {
+            MathJax.startup.promise.then(() => MathJax.typesetPromise([root]));
+          } else {
+            setTimeout(typeset, 100);
+          }
+        }
+
+        const postUrl = (slug) => `blog.html?post=${encodeURIComponent(slug)}`;
+        const byNewest = (a, b) => parseDate(b.date) - parseDate(a.date);
+        const byOldest = (a, b) => parseDate(a.date) - parseDate(b.date);
+
+        // Published parts of a series, oldest first (ties keep posts.js order).
+        function seriesParts(seriesSlug, includeDrafts) {
+          return posts
+            .filter((p) => p.series === seriesSlug && (includeDrafts || !p.draft))
+            .sort(byOldest);
+        }
+
+        function listItem(p) {
+          return `
+            <li class="blog-list-item">
+              <div class="blog-list-heading">
+                <a class="blog-list-title" href="${postUrl(p.slug)}">${escapeHtml(p.title)}</a>
+                <span class="blog-date">${formatDate(p.date)}</span>
+              </div>
+              ${p.summary ? `<p class="blog-summary">${escapeHtml(p.summary)}</p>` : ''}
+            </li>`;
+        }
+
+        function partsList(parts) {
+          return `<ul class="blog-list blog-series-parts">${parts.map(listItem).join('')}</ul>`;
+        }
+
+        function showList() {
+          const visibleSeries = series.filter((s) => !s.draft).sort(byNewest);
+
+          if (!visibleSeries.length) {
+            root.insertAdjacentHTML('beforeend', '<p class="blog-empty">No posts yet.</p>');
+            return;
+          }
+
+          const blocks = visibleSeries.map((s) => {
+            const parts = seriesParts(s.slug);
+            return `
+              <section class="blog-series">
+                <ul class="blog-list">${listItem(s)}</ul>
+                ${parts.length ? partsList(parts) : '<p class="blog-series-empty">First part coming soon.</p>'}
+              </section>`;
+          }).join('');
+          root.insertAdjacentHTML('beforeend', blocks);
+        }
+
+        async function showPost(slug) {
+          const intro = series.find((s) => s.slug === slug);
+          const meta = intro || posts.find((p) => p.slug === slug) || {slug, title: slug};
+          const parent = !intro && meta.series ? series.find((s) => s.slug === meta.series) : null;
+          document.title = `${meta.title} | Krish Singal`;
+
+          // Context shown under the title, and navigation shown after the post.
+          let subtitle = '';
+          let footer = '';
+          if (intro) {
+            const parts = seriesParts(intro.slug, intro.draft);
+            footer = `
+              <nav class="blog-series-footer" aria-label="Posts in this series">
+                <h4>Posts in this series</h4>
+                ${parts.length ? partsList(parts) : '<p class="blog-series-empty">First part coming soon.</p>'}
+              </nav>`;
+          } else if (parent) {
+            const parts = seriesParts(parent.slug, meta.draft);
+            const i = parts.findIndex((p) => p.slug === slug);
+            const prev = parts[i - 1];
+            const next = parts[i + 1];
+            subtitle = `<p class="blog-series-label"><a href="${postUrl(parent.slug)}">${escapeHtml(parent.title)}</a></p>`;
+            footer = `
+              <nav class="blog-pager" aria-label="Series navigation">
+                <span>${prev ? `<a href="${postUrl(prev.slug)}">&larr; ${escapeHtml(prev.title)}</a>` : `<a href="${postUrl(parent.slug)}">&larr; Series intro</a>`}</span>
+                <span>${next ? `<a href="${postUrl(next.slug)}">${escapeHtml(next.title)} &rarr;</a>` : ''}</span>
+              </nav>`;
+          }
+
+          root.innerHTML = '<p class="blog-back"><a href="blog.html">&larr; all posts</a></p>';
+
+          let text;
+          try {
+            const res = await fetch(`blog/posts/${encodeURIComponent(slug)}.md`, {cache: 'no-cache'});
+            if (!res.ok) throw new Error(res.status);
+            text = await res.text();
+          } catch (err) {
+            root.insertAdjacentHTML('beforeend', '<p>Sorry, that post could not be found.</p>');
+            return;
+          }
+
+          root.insertAdjacentHTML('beforeend', `
+            <article class="blog-post">
+              <header class="blog-post-header">
+                <h1>${escapeHtml(meta.title)}</h1>
+                ${subtitle}
+                ${meta.date ? `<p class="blog-date">${formatDate(meta.date)}</p>` : ''}
+              </header>
+              <div class="blog-post-body">${renderMarkdown(text)}</div>
+              ${footer}
+            </article>`);
+          typeset();
+        }
+
+        const slug = new URLSearchParams(location.search).get('post');
+        if (slug) showPost(slug); else showList();
+      })();
+    </script>
+  </body>
 </html>
