@@ -28,7 +28,7 @@ class SiteProfile extends HTMLElement {
         <h2>Krish Singal</h2>
         <p class="profile-contact"> <span>ksingal@engineering.upenn.edu</span></p>
         <p class="profile-links">
-          <a href="CV/Krish_Singal_CV.pdf" target="_blank" aria-label="CV" title="CV">
+          <a href="industry%20CV/Krish_Singal_CV.pdf" target="_blank" aria-label="CV" title="CV">
             <svg class="profile-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2-2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/></svg><span>CV</span>
           </a>
           <a href="https://dblp.org/pid/327/9147.html" target="_blank" aria-label="DBLP" title="DBLP">

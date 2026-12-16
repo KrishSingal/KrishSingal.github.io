@@ -1,236 +1,173 @@
 \documentclass[10pt]{article}
 
-% ---- Page geometry (matched from template) ----
-\usepackage[letterpaper,
-            left=83.3pt, right=83.3pt,
-            top=67pt,    bottom=67pt]{geometry}
+% ---- Page geometry ----
+\usepackage[letterpaper, left=0.75in, right=0.75in, top=0.6in, bottom=0.7in]{geometry}
 
-% ---- Encoding ----
+% ---- Fonts & encoding ----
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
+\usepackage{libertine}
+\usepackage[libertine]{newtxmath}
+\usepackage{fontawesome5}
+\usepackage{microtype}
 
 % ---- Colors & hyperlinks ----
 \usepackage[dvipsnames]{xcolor}
-\definecolor{customlinkcolor}{HTML}{000099}
-\usepackage[colorlinks=true,
-            urlcolor=customlinkcolor,
-            linkcolor=customlinkcolor,
-            citecolor=customlinkcolor]{hyperref}
+\definecolor{linkblue}{HTML}{153A7A}
+\usepackage[colorlinks=true, urlcolor=linkblue, linkcolor=linkblue, citecolor=linkblue]{hyperref}
 
-% ---- Table ----
-\usepackage{longtable}
+% ---- Section headings: small caps over a full-width rule ----
+\usepackage{titlesec}
+\titleformat{\section}{\large\scshape}{}{0pt}{}[\vspace{-6pt}\rule{\textwidth}{0.5pt}]
+\titlespacing*{\section}{0pt}{8pt}{5pt}
 
 % ---- Lists ----
 \usepackage{enumitem}
-\setlist[itemize]{
-  itemsep=1.5pt,
-  parsep=0pt,
-  topsep=2pt,
-  partopsep=0pt,
-  leftmargin=2em,
-  labelsep=0.5em,
-  label=\scriptsize\textbullet
-}
-
-% ---- Misc ----
-\usepackage{microtype}
+\setlist[itemize]{leftmargin=1.1em, label={\small\textbullet}, itemsep=1pt, parsep=0pt, topsep=1pt}
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 
-% ---- Column widths ----
-\newlength{\lcol}\setlength{\lcol}{100pt}
-\newlength{\rcol}\setlength{\rcol}{\dimexpr\textwidth-\lcol\relax}
-
-% ---- Convenience: custom-colored bold (for pub titles & institutions) ----
-\newcommand{\bluebf}[1]{{\color{customlinkcolor}\textbf{#1}}}
-\newcommand{\sectionhead}[1]{\textsc{#1}}
+% ---- Helpers ----
+% \entry{left bold}{right}{left second line}{right italic second line}
+\newcommand{\entry}[4]{%
+  \textbf{#1}\hfill #2\par
+  #3\hfill \textit{#4}\par\vspace{5pt}}
+% Research-highlight subheading
+\newcommand{\highlight}[1]{\vspace{3pt}\textbf{#1}\par}
+% Numbered publication: title, authors, venue
+% \pub{url}{title}{authors}{venue}; the box keeps an entry on one page
+\newcommand{\pub}[4]{\item \publabel\parbox[t]{\linewidth}{\strut\href{#1}{\textcolor{black}{#2}}\\ #3\\ \textit{#4}\strut}}
+% \pubplain{title}{authors}{venue}: same as \pub, for papers with no link yet
+\newcommand{\pubplain}[3]{\item \publabel\parbox[t]{\linewidth}{\strut#1\\ #2\\ \textit{#3}\strut}}
+\newcommand{\me}{\textbf{Krish Singal}}
+% Resource links after a venue, e.g. \links{\href{...}{code} \sep \href{...}{slides}}
+\newcommand{\sep}{\,$\cdot$\,}
+\newcommand{\links}[1]{\quad{\upshape\small [#1]}}
+% Each publication gets the label pub:<number>; \cites{3, 6} links to them
+\usepackage{etoolbox}
+\newcommand{\publabel}{\edef\publabelname{pub:\arabic{enumi}}\expandafter\label\expandafter{\publabelname}}
+\newcommand{\citeitem}[1]{\citesep\gdef\citesep{, }\hyperref[pub:#1]{#1}}
+\newcommand{\cites}[1]{{\gdef\citesep{}[\forcsvlist{\citeitem}{#1}]}}
 
 \begin{document}
 
 %=============================================================================
-% NAME + RULE
+% HEADER
 %=============================================================================
-\noindent{\large\bfseries Krish Singal}
-
-\vspace{2pt}\noindent\rule{\textwidth}{0.4pt}\vspace{2pt}
+\begin{center}
+  {\fontsize{24}{28}\selectfont Krish Singal}\par\vspace{6pt}
+  \small
+  \faGlobe\ \href{https://krishsingal.github.io}{krishsingal.github.io} \quad$|$\quad
+  \faEnvelope\ \href{mailto:ksingal@engineering.upenn.edu}{ksingal@engineering.upenn.edu} \quad$|$\quad
+  \faLinkedin\ \href{https://linkedin.com/in/krishsingal}{krishsingal} \quad$|$\quad
+  \faGithub\ \href{https://github.com/KrishSingal}{KrishSingal}
+\end{center}
+\vspace{-6pt}
 
 %=============================================================================
-% MAIN TABLE
+\section*{Education}
+\entry{University of Pennsylvania}{2024 -- 2028 (expected)}
+  {Ph.D.\ in Computer Science \ $\cdot$\ Advisors: \href{https://sites.google.com/site/erikwaing/home}{Erik Waingarten} and \href{https://sanjeevkhanna.org/}{Sanjeev Khanna}}{Philadelphia, PA}
+\entry{Columbia University}{2020 -- 2024}
+  {B.S.\ in Computer Science, Magna Cum Laude}{New York, NY}
+
 %=============================================================================
-\setlength{\tabcolsep}{0pt}
-\setlength{\LTpre}{0pt}
-\setlength{\LTpost}{0pt}
+\section*{Expertise}
+\textbf{Search \& Retrieval:} Retrieval-Augmented Generation (RAG), Agentic Search, Agent Memory, Vector Search.\par\vspace{3pt}
+\textbf{Efficient ML:} Model Quantization, Efficient Attention, LLM Inference.\par\vspace{3pt}
+\textbf{Algorithms:} Streaming \& Sketching, Dimensionality Reduction, Clustering, Graph Sparsification.
 
-\begin{longtable}{@{}p{\lcol}@{}p{\rcol}@{}}
+%=============================================================================
+\section*{Research Highlights}
+\textit{My research develops provably efficient and robust algorithms for LLM inference, retrieval, and analysis of massive data.}\par
+\highlight{Memory for Agentic Search}
+\begin{itemize}
+  \item At AWS OpenSearch, developed a memory system that lets agentic search systems improve from their own experience. \cites{7}
+\end{itemize}
+\highlight{Fast Attention and Quantization}
+\begin{itemize}
+  \item Designed sparse attention algorithms on top of black-box vector search indexes, with tight bounds on the number of keys to retrieve; in LLM inference they outperform top-$k$ and sampling baselines and scale to long contexts. \cites{5}
+  \item Developed provably fast, adaptive quantization algorithms that preserve inner products; they run \textbf{2--10$\times$ faster} than prior state-of-the-art methods at the same quality. \cites{2}
+\end{itemize}
+\highlight{High-Dimensional Geometry}
+\begin{itemize}
+  \item Proved polynomial, and then near-optimal, space lower bounds for estimating the diameter of a Euclidean point set in dynamic streams. \cites{3, 6}
+  \item Built fast geometric spanners by using approximate nearest-neighbor search as a black-box subroutine. \cites{1}
+\end{itemize}
+\highlight{Security}
+\begin{itemize}
+  \item Co-developed MC$^2$, a provably near-optimal directed greybox fuzzer that is \textbf{134$\times$ faster} on average than state-of-the-art directed fuzzers and found \textbf{15 previously unknown bugs}; Best Paper Honorable Mention at CCS 2022. \cites{4}
+\end{itemize}
 
-%---- Contact Information -----------------------------------------------------
-\sectionhead{Contact} &
-\texttt{Personal website:} \href{https://krishsingal.github.io}{https://krishsingal.github.io} \\
-& \texttt{LinkedIn:} \href{https://linkedin.com/in/krishsingal}{https://linkedin.com/in/krishsingal}\\
-& \texttt{GitHub:} \href{https://github.com/KrishSingal}{https://github.com/KrishSingal} \\
-& \texttt{Email Address:} \href{mailto:ksingal@engineering.upenn.edu}{ksingal@engineering.upenn.edu}
-\\[10pt]
+%=============================================================================
+\section*{Industry Experience}
+\entry{Applied Scientist Intern, Amazon Web Services}{Aug 2026 -- November 2026}
+  {\href{https://opensearch.org/}{OpenSearch} \ $\cdot$\ Hosts: \href{https://theory.stanford.edu/~nmishra/}{Nina Mishra} and \href{https://talwagner.github.io/}{Tal Wagner} \ $\cdot$\ Memory for self-improving agentic search}{}
+\entry{Software Engineer Intern, Apple}{May 2022 -- Aug 2022}
+  {CoreMotion \ $\cdot$\ Machine learning for on-device gesture detection}{}
+\entry{Software Engineer Intern, Amazon Web Services}{May 2021 -- Aug 2021}
+  {AWS Config \ $\cdot$\ Multi-tenant library for CloudWatch metric ingestion and dashboards}{}
 
-%---- Research Interests ------------------------------------------------------
-\sectionhead{Research \newline Interests} &
-My research interests lie in designing algorithms to make modern machine learning systems more efficient and effective. My work has been guided by these questions \par \smallskip
-\begin{enumerate}[leftmargin=*, itemsep=2pt, topsep=2pt, parsep=0pt]
-  \item \textbf{Efficient computation for machine learning systems.} Can we design fast and space-efficient algorithms for tasks fundamental to modern AI/ML systems, such as \textit{attention}, \textit{quantization}, \textit{clustering}, and \textit{graph sparsification}?
-  \item \textbf{Self-improving machine learning systems.} How can we enable modern agentic systems to continually learn from their experience and improve over time?
+%=============================================================================
+\section*{Publications and Manuscripts}
+{\footnotesize\textit{By convention, authors are listed alphabetically unless otherwise specified ($^*$).}}\par\vspace{4pt}
+Conference Publications
+\begin{enumerate}[leftmargin=2em, itemsep=5pt, topsep=4pt]
+  \pub{https://arxiv.org/abs/2609.26934}{Fast Geometric Spanners via Approximate Nearest Neighbor Search}
+      {\href{https://www.cs.columbia.edu/~andoni/}{Alexandr Andoni}, Manuel Paez, \me, and \href{https://www.engineering.upenn.edu/~tianzh/}{Tian Zhang}}{ITCS 2027}
+  \pub{https://arxiv.org/abs/2606.00289}{Inner Product Aware Quantization: Provably Fast, Accurate, and Adaptive Algorithms}
+      {\me\ and \href{https://www.seas.upenn.edu/~nathanlw/}{Nathan White}}{NeurIPS 2026\links{\href{https://github.com/nathanllww/Inner-Product-Aware-Quantization}{code} \sep \href{https://krishsingal.github.io/content/Inner_Product_Aware_Quantization_Poster.pdf}{poster}}}
+  \pub{https://arxiv.org/abs/2510.04918}{A Polynomial Space Lower Bound for Diameter Estimation in Dynamic Streams}
+      {\href{https://sanjeevkhanna.org/}{Sanjeev Khanna}, \href{https://apadaki.github.io/}{Ashwin Padaki}, \me, and \href{https://sites.google.com/site/erikwaing/home}{Erik Waingarten}}{\href{https://ieeexplore.ieee.org/document/11369178}{FOCS 2025}\links{\href{https://krishsingal.github.io/content/Streaming_Diameter_Short_Slides\%20\%285\%29.pdf}{short slides} \sep \href{https://krishsingal.github.io/content/Streaming_Diameter_Long_Slides.pdf}{long slides} \sep \href{https://www.youtube.com/watch?v=WkYa-_ALHDk}{talk video}}}
+  \pub{https://arxiv.org/abs/2208.14530}{MC$^2$: Rigorous and Efficient Directed Greybox Fuzzing$^*$}
+      {\href{https://www.cs.columbia.edu/~ass/}{Abhishek Shah}, \href{https://cse.hkust.edu.hk/~dongdong/}{Dongdong She}, Samanway Sadhu, \me, Peter Coffman, and \href{https://www.cs.columbia.edu/~suman/}{Suman Jana}}{\href{https://dl.acm.org/doi/10.1145/3548606.3560648}{ACM CCS 2022}. Honorable Mention for Best Paper Award.}
 \end{enumerate}
-\\[2pt]
+\vspace{2pt}
+Under Review
+\begin{enumerate}[leftmargin=2em, itemsep=5pt, topsep=4pt, resume]
+  \pub{https://arxiv.org/abs/2610.10135}{Attention via Black-Box Vector Search}
+      {\href{https://www.cs.columbia.edu/~andoni/}{Alexandr Andoni}, \href{https://apadaki.github.io/}{Ashwin Padaki}, \me, and Stepan Zharkov}{In submission}
+  \pub{https://arxiv.org/abs/2609.19089}{A Near-Optimal Space Lower Bound for Euclidean Diameter Estimation in Dynamic Streams}
+      {\href{https://apadaki.github.io/}{Ashwin Padaki}, \me, and \href{https://sites.google.com/site/erikwaing/home}{Erik Waingarten}}{In submission}
+\end{enumerate}
+\vspace{2pt}
+In Preparation
+\begin{enumerate}[leftmargin=2em, itemsep=5pt, topsep=4pt, resume]
+  % TODO: replace placeholder title and author list
+  \pubplain{Memory for Self-Improving Agentic Search}
+      {\href{https://theory.stanford.edu/~nmishra/}{Nina Mishra}, \href{https://web.stanford.edu/~saberi/}{Amin Saberi}, \me, and \href{https://talwagner.github.io/}{Tal Wagner}}{In preparation}
+\end{enumerate}
 
-%---- Education ---------------------------------------------------------------
-\sectionhead{Education} &
-\vspace{-0.5em}\bluebf{\href{https://theory.cis.upenn.edu/}{University of Pennsylvania}} \hfill 2024--2028 (Expected)
+%=============================================================================
+\section*{Teaching}
+\entry{Teaching Assistant, Algorithms for Big Data}{Fall 2025 -- Summer 2026}
+  {University of Pennsylvania \ $\cdot$\ Instructors: \href{https://www.engineering.upenn.edu/~anindyad/}{Anindya De} and \href{https://sites.google.com/site/erikwaing/home}{Erik Waingarten}}{Philadelphia, PA}
+\entry{Teaching Assistant, Advanced Algorithms}{Spring 2024}
+  {Columbia University \ $\cdot$\ Instructor: \href{https://www.cs.columbia.edu/~andoni/}{Alexandr Andoni}}{New York, NY}
+\entry{Teaching Assistant, Computational Complexity}{Fall 2023}
+  {Columbia University \ $\cdot$\ Instructor: \href{https://www.henryyuen.net/}{Henry Yuen}}{New York, NY}
+\entry{Teaching Assistant, Analysis of Algorithms}{Fall 2022 -- Spring 2023}
+  {Columbia University \ $\cdot$\ Instructor: \href{https://www.engineering.columbia.edu/faculty-staff/directory/christos-papadimitriou}{Christos Papadimitriou}}{New York, NY}
+
+%=============================================================================
+\section*{Service}
+\textbf{Conference reviewer:} ICLR (2027), ITCS (2027), STACS (2026).\par\vspace{3pt}
+\textbf{Seminar organization:} Co-organizer, \href{https://theory.cis.upenn.edu/seminar/}{Penn Theory Seminar} (2026 -- present); co-led a seminar on the Analysis of Boolean Functions in the \href{https://columbia-ugtcs.github.io/fall2023.html}{Columbia Undergraduate Seminar in Theoretical Computer Science} (Fall 2023).
+
+%=============================================================================
+\section*{Awards}
 \begin{itemize}
-  \item PhD Candidate in Computer Science
-  \item Advised by \href{https://sites.google.com/site/erikwaing/home}{Erik Waingarten} and \href{https://sanjeevkhanna.org/}{Sanjeev Khanna}
-\end{itemize}\\
-& \bluebf{\href{https://www.columbia.edu/}{Columbia University}} \hfill 2020--2024
-\begin{itemize}
-  \item Bachelor of Science in Computer Science, Magna Cum Laude
-\end{itemize} \\
-& \bluebf{\href{https://en.wikipedia.org/wiki/Dulles_High_School_(Sugar_Land,_Texas)}{Dulles High School}} \hfill 2016--2020
-\begin{itemize}
-  \item Class Salutatorian
+  \item Jonathan M.\ Smith Fellowship, University of Pennsylvania \hfill 2025
+  \item NSF Graduate Research Fellowship Program, Honorable Mention \hfill 2024
+  \item Honorable Mention for Best Paper Award, ACM CCS \hfill 2022
 \end{itemize}
-\\[10pt]
 
-%---- Research Internships & Visits -------------------------------------------
-\sectionhead{Industry \newline Experience} &
-\textbf{Applied Scientist Intern, Amazon Web Services} \hfill Aug 2026 -- Present\par
-\vspace{0.15em}
-\textit{OpenSearch (Hosted by \href{https://theory.stanford.edu/~nmishra/}{Nina Mishra} and \href{https://talwagner.github.io/}{Tal Wagner})}\par
-\vspace{0.15em}
-\begin{itemize}[leftmargin=1.5em, itemsep=0pt, topsep=0pt, parsep=0pt, partopsep=0pt, after=\vspace{0pt}]
-  \item Developing a memory system for self-improving agentic search
-\end{itemize}
-\\[2pt]
-& \textbf{Software Engineer Intern, Apple} \hfill May 2022 -- Aug 2022\par
-\vspace{0.15em}
-\textit{CoreMotion}\par
-\vspace{0.15em}
-\begin{itemize}[leftmargin=1.5em, itemsep=0pt, topsep=0pt, parsep=0pt, partopsep=0pt, after=\vspace{0pt}]
-  \item Machine learning for on-device gesture detection
-\end{itemize}
-\\[2pt]
-& \textbf{Software Engineer Intern, Amazon Web Services} \hfill May 2021 -- Aug 2021\par
-\vspace{0.15em}
-\textit{AWS Config}\par
-\vspace{0.15em}
-\begin{itemize}[leftmargin=1.5em, itemsep=0pt, topsep=0pt, parsep=0pt, partopsep=0pt, after=\vspace{0pt}]
-  \item Multi-tenant library for CloudWatch metric ingestion and dashboard display
-\end{itemize}
-\\[10pt]
-
-%---- Publications ------------------------------------------------------------
-\sectionhead{Selected \newline Publications} &
-\vspace{-0.5em} \bluebf{\href{https://arxiv.org/abs/2610.10135}{Attention via Black-Box Vector Search}} \\ [-0.9em]
-& Alexandr Andoni, Ashwin Padaki, Krish Singal, Stepan Zharkov.\\
-& \textbf{In Submission} \\[6pt]
-
-& \bluebf{\href{https://arxiv.org/abs/2606.00289}{Inner Product Aware Quantization: Provably Fast, Accurate, and Adaptive Algorithms}} \\
-& Krish Singal, Nathan White.\\
-& \textbf{Neural Information Processing Systems (NeurIPS) 2026} \quad \href{https://github.com/nathanllww/Inner-Product-Aware-Quantization}{Code Repo} \\[6pt]
-
-& \bluebf{\href{https://arxiv.org/abs/2510.04918}{A Polynomial Space Lower Bound for Diameter Estimation in Dynamic Streams}}\\
-& Sanjeev Khanna, Ashwin Padaki, Krish Singal, Erik Waingarten.\\
-& \textbf{Foundations of Computer Science (FOCS) 2025} \\[6pt]
-
-& \bluebf{\href{https://arxiv.org/abs/2208.14530}{MC$^2$: Rigorous and Efficient Directed Greybox Fuzzing}}\\
-& Abhishek Shah, Dongdong She, Samanway Sadhu, Krish Singal,
-  Peter Coffman, Suman Jana.\\
-  
-& \textbf{Conference on Computer and Communications Security (CCS) 2022} \\
-&\textit{Honorable Mention for Best Paper Award} \\
-
-& \bluebf{\href{https://arxiv.org/abs/2609.26934}{Fast Geometric Spanners via Approximate Nearest Neighbor Search}} \\
-& Alexandr Andoni, Krish Singal, Manuel Paez, Tian Zhang.\\
-& \textbf{In Submission} \\[6pt]
-
-& \bluebf{\href{https://arxiv.org/abs/2609.19089}{A Near-Optimal Space Lower Bound for Euclidean Diameter Estimation in Dynamic Streams}} \\
-& Ashwin Padaki, Krish Singal, Erik Waingarten.\\
-& \textbf{Preprint} \\[6pt]
-
-\\[5pt]
-% & \bluebf{On the Size and Complexity of Scrambles} \\
-% & Seamus Connor, Steven DiSilvio, Sasha Kononova, Ralph Morrison, Krish Singal. \\
-% & In Submission. \\[6pt]
-% & \bluebf{The Gonality of Chess Graphs} \\
-% & Nila Cibu, Kexin Ding, Seamus Connor, Steven DiSilvio, Sasha Kononova,
-%   Chan Lee, Ralph Morrison, Krish Singal. \\
-% & In Submission.\\[6pt]
-% & \bluebf{Chip-Firing Games on Banana Trees} \\
-% & Marchelle Beougher, Nila Cibu, Kexin Ding, Seamus Connor, Steven DiSilvio,
-%   Kristin Heysse, Sasha Kononova, Chan Lee, Ralph Morrison, Krish Singal.\\
-% & In Submission.\\[6pt]
-
-
-%---- Talks -------------------------------------------------------------------
-\sectionhead{Talks} &
-\textcolor{customlinkcolor}{A Polynomial Space Lower Bound for Diameter Estimation in Dynamic Streams}
-\begin{itemize}
-  \item Foundations of Computer Science (FOCS), December 2025
-  \item UPenn Theory Seminar, December 2025
-\end{itemize}\\ \\
-& \textcolor{customlinkcolor}{On the Size and Complexity of Scrambles}
-\begin{itemize}
-  \item Joint Mathematics Meetings (JMM), January 2024
-\end{itemize}
-\\ [5pt]
-
-%---- Teaching ----------------------------------------------------------------
-\sectionhead{Teaching} &
-I have served as a teaching assistant for the following course offerings \\
-& \begin{itemize}
-  \item Algorithms for Big Data, taught by \href{https://www.engineering.upenn.edu/~anindyad/}{Anindya De} and \href{https://sites.google.com/site/erikwaing/home}{Erik Waingarten} (Summer 2026, Spring 2026, Fall 2025)
-  \item Advanced Algorithms, taught by \href{https://www.cs.columbia.edu/~andoni/}{Alexandr Andoni} (Spring 2024)
-  \item Computational Complexity, taught by \href{https://www.henryyuen.net/}{Henry Yuen} (Fall 2023)
-  \item Analysis of Algorithms, taught by \href{https://www.engineering.columbia.edu/faculty-staff/directory/christos-papadimitriou}{Christos Papadimtriou} (Spring 2023, Fall 2022)
-\end{itemize} \\ \\
- 
-
-%---- Service -------------------------------------------
-\sectionhead{Service} &
-\textbf{Seminars} \\
-& \begin{itemize}
-  \item Co-organizer of \href{https://theory.cis.upenn.edu/seminar/}{Penn Theory Seminar} (2026 - Present)
-  \item Co-led a seminar on the Analysis of Boolean Functions as part of the \href{https://columbia-ugtcs.github.io/fall2023.html}{Columbia Undergraduate Seminar in Theoretical Computer Science} (Fall 2023)
-\end{itemize} \\ [2pt]
-& \textbf{Conference sub-reviewer}\\
-& \begin{itemize}
-  \item ITCS 2027, STACS 2026
-\end{itemize} \\ [4pt]
-
-%---- Service -----------------------------------------------------------------
-% \sectionhead{Service} &
-% Subreviewer for STACS 2026.\\
-% & Mentor, Columbia Undergraduate Learning Seminar in TCS, 2023.
-% \\[10pt]
-
-\sectionhead{Coursework} 
-& Randomized Algorithms, Convex Optimization, Machine Learning Theory, Algorithms for Massive Data, Zero-Knowledge Proofs, Complexity Theory, Operating Systems, Distributed Systems, Quantum Computing.
-\\ \\
-
-
-%---- Honors & Awards ---------------------------------------------------------
-% \sectionhead{Honors \newline and \newline Awards} &
-% \begin{itemize}
-%   \item Jonathan M.\ Smith Fellowship Awardee, 2025, University of Pennsylvania
-%   \item NSF Graduate Research Fellowship Program Honorable Mention, 2024
-%   \item Tau Beta Pi Inductee, 2024
-% \end{itemize}
-% \\
-
-\sectionhead{Skills} 
-&\textit{ML Tooling}: PyTorch \\
-& \textit{Programming Languages}: C/C++, Python, Java, LaTeX, GoLang, Rust \\
-&\textit{Languages}: English (native, fluent), Hindi (full professional fluency), Spanish (full professional fluency)
-\\
-
-\end{longtable}
+%=============================================================================
+\section*{Skills}
+\textbf{Programming:} Python, C/C++, Java.\par\vspace{3pt}
+\textbf{ML \& Systems:} PyTorch, FAISS, Git.\par\vspace{3pt}
+\textbf{Languages:} English (native), Hindi (full professional fluency), Spanish (full professional fluency).
 
 \end{document}
